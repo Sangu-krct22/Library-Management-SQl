@@ -1,0 +1,53 @@
+CREATE DATABASE LibraryDB;
+USE LibraryDB;
+CREATE TABLE Books (
+    BookID INT PRIMARY KEY,
+    Title VARCHAR(100),
+    Author VARCHAR(100),
+    Category VARCHAR(50),
+    Copies INT
+);
+CREATE TABLE Members (
+    MemberID INT PRIMARY KEY,
+    Name VARCHAR(100),
+    Phone VARCHAR(15)
+);
+CREATE TABLE Borrow (
+    BorrowID INT PRIMARY KEY,
+    MemberID INT,
+    BookID INT,
+    BorrowDate DATE,
+    ReturnDate DATE,
+    FOREIGN KEY (MemberID) REFERENCES Members(MemberID),
+    FOREIGN KEY (BookID) REFERENCES Books(BookID)
+);
+INSERT INTO Books VALUES
+(1, 'Harry Potter', 'J.K. Rowling', 'Fantasy', 5),
+(2, 'Wings of Fire', 'A.P.J. Abdul Kalam', 'Biography', 3),
+(3, 'The Alchemist', 'Paulo Coelho', 'Fiction', 4);
+
+INSERT INTO Members VALUES
+(101, 'Sangavi', '8838555571'),
+(102, 'Priya', '9876543210'),
+(103, 'Karthik', '9123456780');
+
+INSERT INTO Borrow VALUES
+(201, 101, 1, '2025-11-15', '2025-11-20'),
+(202, 102, 2, '2025-11-17', NULL);
+SELECT * FROM Books;
+SELECT * FROM Members;
+SELECT Borrow.BorrowID, Members.Name, Books.Title, Borrow.BorrowDate, Borrow.ReturnDate
+FROM Borrow
+JOIN Members ON Borrow.MemberID = Members.MemberID
+JOIN Books ON Borrow.BookID = Books.BookID;
+SELECT Category, COUNT(*) AS TotalBooks
+FROM Books
+GROUP BY Category;
+SELECT Title, Author, Copies
+FROM Books
+WHERE Copies > 0;
+SELECT Members.Name, Books.Title
+FROM Borrow
+JOIN Members ON Borrow.MemberID = Members.MemberID
+JOIN Books ON Borrow.BookID = Books.BookID
+WHERE Borrow.ReturnDate IS NULL;
